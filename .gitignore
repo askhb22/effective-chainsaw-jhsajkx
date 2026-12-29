@@ -1,0 +1,43 @@
+# ---------- 操作系统 ----------
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ---------- 编辑器 / IDE ----------
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.iml
+.vs/
+*.swp
+*~
+
+# ---------- 环境变量与密钥 ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------- 依赖与构建产物 ----------
+node_modules/
+dist/
+build/
+out/
+target/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.class
+*.o
+*.obj
+*.log
+
+# ---------- 临时文件 ----------
+*.tmp
+*.bak
