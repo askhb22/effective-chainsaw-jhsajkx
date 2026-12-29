@@ -1,43 +1,38 @@
-# ---------- 操作系统 ----------
-.DS_Store
-Thumbs.db
-Desktop.ini
-$RECYCLE.BIN/
-*.lnk
-
-# ---------- 编辑器 / IDE ----------
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
-.idea/
-*.iml
-.vs/
-*.swp
-*~
-
-# ---------- 环境变量与密钥 ----------
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-
-# ---------- 依赖与构建产物 ----------
-node_modules/
-dist/
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
 build/
-out/
-target/
+dist/
+*.egg-info/
+
+# 虚拟环境与依赖
 .venv/
 venv/
 env/
-__pycache__/
-*.py[cod]
-*.class
-*.o
-*.obj
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 本地数据库与临时文件（生产数据不进仓库）
+*.db
+*.sqlite
+*.sqlite3
+*.tmp/
 *.log
 
-# ---------- 临时文件 ----------
-*.tmp
-*.bak
+# 密钥与环境变量
+.env
+.env.*
+*.key
+*.pem
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
