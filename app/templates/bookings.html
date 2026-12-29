@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>我的预约</title>
+</head>
+<body>
+  <h1>我的预约</h1>
+  {% if msg %}<p class="msg">{{ msg }}</p>{% endif %}
+  <ul>
+    {% for r in rows %}
+    <li>{{ r['room_id'] }} {{ r['date'] }} {{ r['start_time'] }}–{{ r['end_time'] }}（{{ r['status'] }}）</li>
+    {% else %}
+    <li>暂无预约</li>
+    {% endfor %}
+  </ul>
+  <p><a href="/">返回首页</a></p>
+</body>
+</html>

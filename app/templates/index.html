@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>场地/会议室预约系统</title>
+</head>
+<body>
+  <h1>场地/会议室预约系统</h1>
+  {% if user %}
+  <p>当前用户：{{ user }}</p>
+  <p><a href="/bookings">我的预约</a></p>
+  {% else %}
+  <form method="post" action="/login">
+    <label>用户名 <input name="username" required></label>
+    <button type="submit">登录</button>
+  </form>
+  {% endif %}
+</body>
+</html>
