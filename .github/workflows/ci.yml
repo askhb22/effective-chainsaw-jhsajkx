@@ -61,8 +61,11 @@ jobs:
 
       # 第 1 轮闸门签字后才会有 tests/；初始化阶段允许 pytest 退出码 5（未收集到测试），
       # 其他非零退出码仍判红。第 1 轮有验收测试后把这行改回 `python -m pytest -q`。
+      # 注意：run 默认 shell 带 -e，pytest 退出 5 会直接中断、接不住退出码，所以先 set +e。
       - name: Verify
+        shell: bash
         run: |
+          set +e
           python -m pytest -q
           code=$?
           if [ "$code" -eq 5 ]; then echo "尚无测试（第 1 轮签字后补齐）"; exit 0; fi
