@@ -1,0 +1,69 @@
+# 课程 CI：每次 push / PR 自动跑三道闸，红绿直接出现在 GitHub。
+# 复制到仓库 .github/workflows/ci.yml，无需改占位符。
+#
+# 三道闸是三个 job（GitHub status check 按 job 算，不是按 step）：
+#   gate    开工门禁：本轮 GWT 没经学生签字，或有代码却零批准 → 红
+#   plan    PRD ↔ 整体迭代计划一致性：计划里排的场景必须在 PRD 存在、
+#           "必须"级不能漏、没排进 4 轮的必须写进 §3
+#   verify  Python 全量测试（pytest）
+#
+# main 分支保护要把这三个都勾上，否则那道闸形同虚设。
+# 前两闸复用课程包零依赖 Node 脚本（已支持 .py 与 app/）；GitHub runner 自带 Node。
+
+name: gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: gates-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gate check
+        run: node tools/gate-check.mjs
+
+  plan:
+    name: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Plan check
+        run: node tools/plan-check.mjs
+
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install
+        run: python -m pip install -r requirements.txt
+
+      # 第 1 轮闸门签字后才会有 tests/；初始化阶段允许 pytest 退出码 5（未收集到测试），
+      # 其他非零退出码仍判红。第 1 轮有验收测试后把这行改回 `python -m pytest -q`。
+      - name: Verify
+        run: |
+          python -m pytest -q
+          code=$?
+          if [ "$code" -eq 5 ]; then echo "尚无测试（第 1 轮签字后补齐）"; exit 0; fi
+          exit "$code"
